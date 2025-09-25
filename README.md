@@ -5,10 +5,10 @@
 For students looking for a simple way to monitor their academic
 progress, the course grade calculator allows users to input 
 assignments such as 
-- midterms 
-- finals 
-- homework 
-- participation
+- midterms, 
+- finals, 
+- homework, 
+- adn participation.
 Based on current assignment grades and weighted scores, **the 
 student's current overall grade will be generated**. Using this application, 
 students can see how individual assignments impact their overall 
