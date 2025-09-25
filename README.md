@@ -7,7 +7,7 @@
 For students looking for a simple way to monitor their academic
 progress, the course grade calculator allows users to input 
 assignments such as 
-- midterms, 
+- midterms,
 - finals, 
 - homework, 
 - adn participation.
