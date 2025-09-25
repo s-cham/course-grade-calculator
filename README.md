@@ -10,7 +10,7 @@ assignments such as
 - midterms,
 - finals, 
 - homework, 
-- adn participation.
+- and participation.
 Based on current assignment grades and weighted scores, **the 
 student's current overall grade will be generated**. Using this application, 
 students can see how individual assignments impact their overall 
