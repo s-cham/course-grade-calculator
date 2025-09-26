@@ -29,6 +29,10 @@ application that makes tracking grades fun and intuitive.
 courses and specify their course names.
 - As a user, I want to be able to add assignments to each course
 and specify their assignment names, scores, and weights.
+- As a user, I want to be able to remove a course from my
+list of courses.
+- As a user, I want to be able to remove an assignment from
+a course.
 - As a user, I want to be able to view my list of courses.
 - As a user, I want to be able to view a list of assignments
 in each course.
