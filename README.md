@@ -4,17 +4,18 @@
 
 For students looking for a simple way to monitor their academic
 progress across multiple classes, the course grade calculator allows 
-users to create a list of courses and input assignments such as 
+users to create a list of courses, and each course input assignments 
+such as 
 - midterms,
 - finals, 
 - homework, 
-- and participation.
-Based on current assignment grades and weighted scores, **each course's
-overall grade will be generated**. Students can then view all of
-their courses together and generate an **overall GPA**. With this 
-application, students can see how individual assignments
-impact their course grade and each course contributes to their 
-overall GPA.
+- and participation.  
+Based on current assignment grades and weighted scores, **each course's 
+grade will be generated**. Students can then view all of
+their courses together and generate an **overall GPA** from across 
+all courses. With this application, students can see how individual 
+assignments impact their course grade and how each course 
+contributes to their overall GPA.
 
 I am interested in this project idea because it is both practical
 and personally meaningful. As a student myself, I know how helpful 
@@ -24,13 +25,13 @@ application that makes tracking grades fun and intuitive.
 
 ## User Stories
 - As a user, I want to be able to add courses to my list of
-courses and specify their names.
+courses and specify their course names.
 - As a user, I want to be able to add assignments to each course
-and specify their names, scores, and weights.
+and specify their assignment names, scores, and weights.
 - As a user, I want to be able to view my list of courses.
 - As a user, I want to be able to view a list of assignments
-in my course.
+in each course.
 - As a user, I want to be able to see the overall course grade 
 for an individual course (percentage and GPA).
-- As a user, I want to be able to calculate my overall GPA
-across all courses.
+- As a user, I want to be able to calculate my overall grade 
+(percentage and GPA) across all courses.
