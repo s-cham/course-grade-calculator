@@ -4,12 +4,13 @@
 
 For students looking for a simple way to monitor their academic
 progress across multiple classes, the course grade calculator allows 
-users to create a list of courses, and each course input assignments 
+users to create a list of courses, and in each course input assignments 
 such as 
 - midterms,
 - finals, 
 - homework, 
 - and participation.  
+
 Based on current assignment grades and weighted scores, **each course's 
 grade will be generated**. Students can then view all of
 their courses together and generate an **overall GPA** from across 
