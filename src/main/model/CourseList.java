@@ -19,13 +19,13 @@ public class CourseList {
 
     //MODIFIES: this
     //EFFECTS: adds given course to a list of courses
-    public void addCourse() {
+    public void addCourse(Course c) {
         //stub
     }
 
     //MODIFIES: this
     //EFFECTS: removes given course from a list of courses
-    public void removeCourse() {
+    public void removeCourse(Course c) {
         //stub
     }
 
