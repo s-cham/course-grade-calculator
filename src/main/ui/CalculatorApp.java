@@ -90,7 +90,7 @@ public class CalculatorApp {
         System.out.println("Enter course name:");
         String name = this.scanner.nextLine();
 
-        System.out.println("Enter number of credits");
+        System.out.println("Enter number of credits:");
         int credits = this.scanner.nextInt();
         this.scanner.nextLine();
 
@@ -172,6 +172,7 @@ public class CalculatorApp {
             System.out.println("Course not found");
         }
         
+        assignmentsIsRunning = true;
         while (assignmentsIsRunning) {
             handleAssignmentsMenu();
         }
@@ -181,13 +182,8 @@ public class CalculatorApp {
     public void handleAssignmentsMenu() {
         displayAssignmentsMenu();
         String input = this.scanner.nextLine();
-        processMenuCommands(input);
+        processAssignmentCommands(input);
     }
-
-
-
-    }
-
 
     // EFFECTS: a display of commands that can be used in the assignments menu
     public void displayAssignmentsMenu() {
@@ -195,31 +191,91 @@ public class CalculatorApp {
         System.out.println("\ta: Add an assignment");
         System.out.println("\tr: Remove an assignment");
         System.out.println("\tl: List all assignments");
-        System.out.println("\tq: To return to the courses");
+        System.out.println("\tq: Return to the courses");
+        printDivider();
+    }
+
+    // EFFECTS: processes the user's input in the main menu
+    public void processAssignmentCommands(String input) {
+        printDivider();
+        switch (input) {
+            case "a":
+                addAssignment();
+                break;
+            case "r":
+                removeAssignment();
+                break;
+            case "l":
+                listAssignments();
+                break;
+            case "q":
+                quitAssignmentsMenu();
+                break;
+            default:
+                System.out.println("Invalid option inputted. Please try again.");
+        }
         printDivider();
     }
     
     // MODIFIES: selectedCourse
     // EFFECTS: prompts user to add an assignment to a the specified course
     public void addAssignment() {
+        System.out.println("Enter assignment name:");
+        String name = this.scanner.nextLine();
 
+        System.out.println("Enter grade (0-100):");
+        int grade = this.scanner.nextInt();
+        this.scanner.nextLine();
+
+        System.out.println("Enter weight (0-1):");
+        int weight = this.scanner.nextInt();
+        this.scanner.nextLine();
+
+        Assignment assignment = new Assignment(name, grade, weight);
+
+        this.selectedCourse.addAssignment(assignment);
+        System.out.println("\nNew assignment successfully added!");
     }
 
     // MODIFIES: selectedCourse
     // EFFECTS: prompts user to remove an assignment to a the specified course
     public void removeAssignment() {
-        
+        System.out.println("Enter assignment name to remove");
+        String name = this.scanner.nextLine();
+
+        Assignment assignmentToRemove = null;
+        for (Assignment a : selectedCourse.getAssignments()) {
+            if (a.getName().equals(name)) {
+                assignmentToRemove = a;
+                break;
+            }
+        }
+
+        if (assignmentToRemove != null) {
+            selectedCourse.removeAssignment(assignmentToRemove);
+            System.out.println("Removed " + name);
+        } else {
+            System.out.println("Assignment not found");
+        }
     }
 
     // EFFECTS: lists all assignments in the user's specified course
     public void listAssignments() {
-        
+        if (selectedCourse.getAssignments().isEmpty()) {
+            System.out.println("No assignments added yet");
+        } else {
+            System.out.println("Your assignments:");
+            for (Assignment a : selectedCourse.getAssignments()) {
+                System.out.println(a.getName() + " (" + a.getGrade() + " credits)" + a.getWeight() + " weight factor)");
+            }
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: prints a closing message and marks the assignments menu as not running
     public void quitAssignmentsMenu() {
-        
+        System.out.println("Returning to main menu...");
+        this.assignmentsIsRunning = false;
     }
 
     // EFFECTS: prints out a line of dashes to act as a divier
