@@ -12,11 +12,11 @@ such as
 - and participation.  
 
 Based on current assignment grades and weighted scores, **each course's 
-grade will be generated**. Students can then view all of
-their courses together and generate an **overall GPA** from across 
+percentage grade will be generated**. Students can then view all of
+their courses together and generate an **overall percentage and GPA** from across 
 all courses. With this application, students can see how individual 
 assignments impact their course grade and how each course 
-contributes to their overall GPA.
+contributes to their overall grade.
 
 I am interested in this project idea because it is both practical
 and personally meaningful. As a student myself, I know how helpful 
@@ -28,7 +28,7 @@ application that makes tracking grades fun and intuitive.
 - As a user, I want to be able to add courses to my list of
 courses and specify their course names.
 - As a user, I want to be able to add assignments to each course
-and specify their assignment names, scores, and weights.
+and specify their assignment names, grades, and weights.
 - As a user, I want to be able to remove a course from my
 list of courses.
 - As a user, I want to be able to remove an assignment from
@@ -37,6 +37,6 @@ a course.
 - As a user, I want to be able to view a list of assignments
 in each course.
 - As a user, I want to be able to see the overall course grade 
-for an individual course (percentage and GPA).
-- As a user, I want to be able to calculate my overall grade 
-(percentage and GPA) across all courses.
+for an individual course, as a percentage.
+- As a user, I want to be able to calculate my overall grade, 
+as a percentage and GPA, across all courses.
