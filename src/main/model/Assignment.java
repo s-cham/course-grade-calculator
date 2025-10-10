@@ -19,15 +19,15 @@ public class Assignment {
 
     // getters
     public String getName() {
-        return ""; //this.assignmentName;
+        return this.assignmentName;
     }
 
     public double getGrade() {
-        return 0.0; //this.assignmentGrade;
+        return this.assignmentGrade;
     }
 
     public double getWeight() {
-        return 0.0; //this.weight;
+        return this.weight;
     }
 
 }
