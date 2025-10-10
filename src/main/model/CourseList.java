@@ -42,7 +42,7 @@ public class CourseList {
 
      // getters
     public List<Course> getCourses() {
-        return null;
+        return this.courses;
     }
 
 

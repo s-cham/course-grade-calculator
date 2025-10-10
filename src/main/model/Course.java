@@ -1,5 +1,6 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 // Represents a course that has a name, list of assignments, and
@@ -23,36 +24,40 @@ public class Course {
     //MODIFIES: this
     //EFFECTS: adds given assignment to a course's list of assignments
     public void addAssignment(Assignment a) {
-        //stub
+        assignments.add(a);
     }
 
     //MODIFIES: this
     //EFFECTS: removes given assignment from a course's list of assignments
     public void removeAssignment(Assignment a) {
-        //stub
+        assignments.remove(a);
     }
 
     //EFFECTS: returns a percentage which is weighted by the course's
     // assignment weights
     public double calculatePercentage() {
-        return 0.0; //stub
+        double total = 0.0;
+        for (Assignment a : assignments) {
+            total += a.getGrade() * a.getWeight();
+        }
+        return total;
     }
 
     // getters
     public String getName() {
-        return "";
+        return this.courseName;
     }
 
     public List<Assignment> getAssignments() {
-        return null;
+        return this.assignments;
     }
 
     public int getCredits() {
-        return 0;
+        return this.credits;
     }
 
     public double getPercentage() {
-        return 0;
+        return this.calculatePercentage();
     }
 
 }
