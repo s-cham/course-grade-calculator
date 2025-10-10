@@ -20,6 +20,7 @@ public class Course {
     }
 
     // REQUIRES: sum of all assignment weights <= 1
+    //           the assignment is not already in the list of assignments
     // MODIFIES: this
     // EFFECTS: adds given assignment to a course's list of assignments
     public void addAssignment(Assignment a) {

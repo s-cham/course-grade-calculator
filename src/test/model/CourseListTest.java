@@ -62,14 +62,28 @@ public class CourseListTest {
     }
 
     @Test
-    void testCalculatePercentage() {
+    void testCalculatePercentageSingleCourse() {
+        assertEquals(0, testCourseList.calculatePercentage());
+        testCourseList.addCourse(course1);
+        assertEquals(95, testCourseList.calculatePercentage());
+    }
+
+    @Test
+    void testCalculatePercentageMultipleCourses() {
         testCourseList.addCourse(course1);
         testCourseList.addCourse(course2);
         assertEquals(95, testCourseList.calculatePercentage());
     }
 
     @Test
-    void testConvertToGPA() {
+    void testConvertToGPASingleCourse() {
+        assertEquals(0, testCourseList.converttoGPA());
+        testCourseList.addCourse(course1);
+        assertEquals(4.33, testCourseList.converttoGPA());
+    }
+
+    @Test
+    void testConvertToGPAMultipleCourses() {
         testCourseList.addCourse(course1);
         testCourseList.addCourse(course2);
         assertEquals(4.33, testCourseList.converttoGPA());

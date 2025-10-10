@@ -17,6 +17,7 @@ public class CourseList {
         this.totalCredits = 0;
     }
 
+    // REQUIRES: the course is not already in the list of courses
     // MODIFIES: this
     // EFFECTS: adds given course to a list of courses
     public void addCourse(Course c) {

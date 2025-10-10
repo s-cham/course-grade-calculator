@@ -56,7 +56,7 @@ public class CourseTest {
     @Test
     void testRemoveAssignment() {
         testCourse.removeAssignment(testAssignment2);
-        assertFalse(testCourse.getAssignments().contains(testAssignment3));
+        assertFalse(testCourse.getAssignments().contains(testAssignment2));
         assertEquals(1, testCourse.getAssignments().size());
         testCourse.removeAssignment(testAssignment3);
         testCourse.removeAssignment(testAssignment3);
@@ -75,4 +75,9 @@ public class CourseTest {
         assertEquals(94.0, testCourse.getPercentage());
     }
 
+    @Test
+    void testNoAssignments() {
+        Course emptyCourse = new Course("Empty course", new ArrayList<>(), 3);
+        assertEquals(0, emptyCourse.calculatePercentage());
+    }
 }
