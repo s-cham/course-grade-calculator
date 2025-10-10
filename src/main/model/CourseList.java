@@ -3,11 +3,15 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+// Represents a course list that has a list of courses and 
+// total number of credits
 public class CourseList {
 
     private List<Course> courses;
     private int totalCredits;
 
+    // EFFECTS: constructs a course list with no courses and
+    // total credits set to 0
     public CourseList(List<Course> courses) {
         this.courses = new ArrayList<>();
         this.totalCredits = 0;
