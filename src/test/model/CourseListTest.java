@@ -89,4 +89,17 @@ public class CourseListTest {
         assertEquals(4.33, testCourseList.converttoGPA());
     }
 
+    @Test
+    void testGetPercentage() {
+        assertEquals(0, testCourseList.getPercentage());
+        testCourseList.addCourse(course1);
+        assertEquals(95, testCourseList.getPercentage());
+    }
+
+    @Test
+    void testGetgpa() {
+        assertEquals(0, testCourseList.getGPA());
+        testCourseList.addCourse(course1);
+        assertEquals(4.33, testCourseList.getGPA());
+    }
 }
