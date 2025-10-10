@@ -26,7 +26,7 @@ application that makes tracking grades fun and intuitive.
 
 ## User Stories
 - As a user, I want to be able to add courses to my list of
-courses and specify their course names.
+courses and specify their course names and number of credits.
 - As a user, I want to be able to add assignments to each course
 and specify their assignment names, grades, and weights.
 - As a user, I want to be able to remove a course from my
