@@ -152,7 +152,7 @@ public class CalculatorApp {
     }
 
     // MODIFIES: this
-    // EFFECTS
+    // EFFECTS: allows user to manage assignments for a specified course
     public void manageAssignments() {
         System.out.println("Enter course name to manage assignments");
         String courseName = this.scanner.nextLine();
@@ -170,6 +170,22 @@ public class CalculatorApp {
         }
     }
     
+    // MODIFIES: selectedCourse
+    // EFFECTS: prompts user to add an assignment to a the specified course
+    public void addAssignment() {
+
+    }
+
+    // MODIFIES: selectedCourse
+    // EFFECTS: prompts user to remove an assignment to a the specified course
+    public void removeAssignment() {
+        
+    }
+
+    // EFFECTS: lists all assignments in the user's specified course
+    public void listAssignments() {
+        
+    }
 
     // EFFECTS: prints out a line of dashes to act as a divier
     public void printDivider() {
