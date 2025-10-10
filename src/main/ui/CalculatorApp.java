@@ -18,7 +18,7 @@ public class CalculatorApp {
     private boolean assignmentsIsRunning;
 
     // MODIFIES: this
-    //EFFECT: creates an instance of the CalculatorApp console ui application
+    // EFFECT: creates an instance of the CalculatorApp console ui application
     public CalculatorApp() {
         this.courseList = new CourseList(new ArrayList<>());
         this.scanner = new Scanner(System.in);
