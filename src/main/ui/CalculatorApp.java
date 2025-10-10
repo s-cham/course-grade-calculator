@@ -1,0 +1,179 @@
+package ui;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+import model.*;
+
+// A calculator application that allows the user to input assignment/
+// course information to calculate course and overall grades
+public class CalculatorApp {
+    private CourseList courseList;
+
+    private Scanner scanner;
+    private boolean isProgramRunning;
+
+    // MODIFIES: this
+    //EFFECT: creates an instance of the CalculatorApp console ui application
+    public CalculatorApp() {
+        this.courseList = new CourseList(new ArrayList<>());
+        this.scanner = new Scanner(System.in);
+        this.isProgramRunning = true;
+
+        printDivider();
+        System.out.println("Welcome to the Grade Calculator App!");
+        printDivider();
+
+        while (isProgramRunning) {
+            handleMenu();
+        }
+    }
+
+    // EFFECTS: displays and processes inputs for the main menu
+    public void handleMenu() {
+        displayMenu();
+        String input = this.scanner.nextLine();
+        processMenuCommands(input);
+    }
+
+    // EFFECTS: a display of commands that can be usde in the main menu
+    public void displayMenu() {
+        System.out.println("Select an option");
+        System.out.println("\ta: Add a course");
+        System.out.println("\tr: Remove a course");
+        System.out.println("\tl: List all courses");
+        System.out.println("\tm: Manage assignments for a course");
+        System.out.println("\tp: Calculate overall percentage");
+        System.out.println("\tg: Calculate overall GPA");
+        System.out.println("\tq: Quit the application");
+        printDivider();
+    }
+
+    // EFFECTS: processes the user's input in the main menu
+    public void processMenuCommands(String input) {
+        printDivider();
+        switch (input) {
+            case "a":
+                addCourse();
+                break;
+            case "r":
+                removeCourse();
+                break;
+            case "l":
+                listCourses();
+                break;
+            case "m":
+                manageAssignments();
+                break;
+            case "p":
+                displayPercentage();
+                break;
+            case "g":
+                displayGPA();
+                break;
+            case "q":
+                quitApplication();
+                break;
+            default:
+                System.out.println("Invalid option inputted. Please try again.");
+        }
+        printDivider();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: prompts user to add a new course
+    public void addCourse() {
+        System.out.println("Enter course name:");
+        String name = this.scanner.nextLine();
+
+        System.out.println("Enter number of credits");
+        int credits = this.scanner.nextInt();
+        this.scanner.nextLine();
+
+        List<Assignment> assignments = new ArrayList<>();
+        Course course = new Course(name, assignments, credits);
+
+        this.courseList.addCourse(course);
+        System.out.println("\nNew course successfully added!");
+    }
+
+    // MODIFIES: this
+    // EFFECTS: prompts user to remove a course, if the course exists
+    public void removeCourse() {
+        System.out.println("Enter course name to remove");
+        String name = this.scanner.nextLine();
+
+        Course courseToRemove = null;
+        for (Course c : courseList.getCourses()) {
+            if (c.getName().equals(name)) {
+                courseToRemove = c;
+                break;
+            }
+        }
+
+        if (courseToRemove != null) {
+            courseList.removeCourse(courseToRemove);
+            System.out.println("Removed " + name);
+        } else {
+            System.out.println("Course not found");
+        }
+    }
+
+    // EFFECTS: lists all courses in the user's course list
+    public void listCourses() {
+        if (courseList.getCourses().isEmpty()) {
+            System.out.println("No courses added yet");
+        } else {
+            System.out.println("Your courses:");
+            for (Course c : courseList.getCourses()) {
+                System.out.println(c.getName() + " (" + c.getCredits() + " credits)");
+            }
+        }
+    }
+
+    // EFFECTS: displays overall weighted percentage weighted by credits
+    public void displayPercentage() {
+        double percentage = courseList.getPercentage();
+        System.out.println("Your overall grade is " + percentage + "%");
+    }
+
+    // EFFECTS: displays overall GPA coverted from percentage
+    public void displayGPA() {
+        double gpa = courseList.getGPA();
+        System.out.println("Your overall GPA is " + gpa);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: prints a closing message and marks the application as not running
+    public void quitApplication() {
+        System.out.println("Thanks for using the Grade Calculator App!");
+        this.isProgramRunning = false;
+    }
+
+    // MODIFIES: this
+    // EFFECTS
+    public void manageAssignments() {
+        System.out.println("Enter course name to manage assignments");
+        String courseName = this.scanner.nextLine();
+
+        Course selectedCourse = null;
+        for (Course c : courseList.getCourses()) {
+            if (c.getName().equals(courseName)) {
+                selectedCourse = c;
+                break;
+            }
+        }
+
+        if (selectedCourse == null) {
+            System.out.println("Course not found");
+        }
+    }
+    
+
+    // EFFECTS: prints out a line of dashes to act as a divier
+    public void printDivider() {
+        System.out.println("--------------------------------------------");
+    }
+
+}
