@@ -14,6 +14,9 @@ public class CalculatorApp {
     private Scanner scanner;
     private boolean isProgramRunning;
 
+    private Course selectedCourse;
+    private boolean assignmentsIsRunning;
+
     // MODIFIES: this
     //EFFECT: creates an instance of the CalculatorApp console ui application
     public CalculatorApp() {
@@ -37,7 +40,7 @@ public class CalculatorApp {
         processMenuCommands(input);
     }
 
-    // EFFECTS: a display of commands that can be usde in the main menu
+    // EFFECTS: a display of commands that can be used in the main menu
     public void displayMenu() {
         System.out.println("Select an option");
         System.out.println("\ta: Add a course");
@@ -168,6 +171,32 @@ public class CalculatorApp {
         if (selectedCourse == null) {
             System.out.println("Course not found");
         }
+        
+        while (assignmentsIsRunning) {
+            handleAssignmentsMenu();
+        }
+    }
+    
+    // EFFECTS: displays and processes inputs for the assignments menu
+    public void handleAssignmentsMenu() {
+        displayAssignmentsMenu();
+        String input = this.scanner.nextLine();
+        processMenuCommands(input);
+    }
+
+
+
+    }
+
+
+    // EFFECTS: a display of commands that can be used in the assignments menu
+    public void displayAssignmentsMenu() {
+        System.out.println("Select an option");
+        System.out.println("\ta: Add an assignment");
+        System.out.println("\tr: Remove an assignment");
+        System.out.println("\tl: List all assignments");
+        System.out.println("\tq: To return to the courses");
+        printDivider();
     }
     
     // MODIFIES: selectedCourse
@@ -184,6 +213,12 @@ public class CalculatorApp {
 
     // EFFECTS: lists all assignments in the user's specified course
     public void listAssignments() {
+        
+    }
+
+    // MODIFIES: this
+    // EFFECTS: prints a closing message and marks the assignments menu as not running
+    public void quitAssignmentsMenu() {
         
     }
 
