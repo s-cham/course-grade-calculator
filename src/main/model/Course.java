@@ -19,20 +19,20 @@ public class Course {
         this.credits = credits;
     }
 
-    //REQUIRES: sum of all assignment weights <= 1
-    //MODIFIES: this
-    //EFFECTS: adds given assignment to a course's list of assignments
+    // REQUIRES: sum of all assignment weights <= 1
+    // MODIFIES: this
+    // EFFECTS: adds given assignment to a course's list of assignments
     public void addAssignment(Assignment a) {
         assignments.add(a);
     }
 
-    //MODIFIES: this
-    //EFFECTS: removes given assignment from a course's list of assignments
+    // MODIFIES: this
+    // EFFECTS: removes given assignment from a course's list of assignments
     public void removeAssignment(Assignment a) {
         assignments.remove(a);
     }
 
-    //EFFECTS: returns a percentage which is weighted by the course's
+    // EFFECTS: returns a percentage which is weighted by the course's
     // assignment weights
     public double calculatePercentage() {
         double total = 0.0;

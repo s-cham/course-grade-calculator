@@ -17,21 +17,21 @@ public class CourseList {
         this.totalCredits = 0;
     }
 
-    //MODIFIES: this
-    //EFFECTS: adds given course to a list of courses
+    // MODIFIES: this
+    // EFFECTS: adds given course to a list of courses
     public void addCourse(Course c) {
         courses.add(c);
         totalCredits += c.getCredits();
     }
 
-    //MODIFIES: this
-    //EFFECTS: removes given course from a list of courses
+    // MODIFIES: this
+    // EFFECTS: removes given course from a list of courses
     public void removeCourse(Course c) {
         courses.remove(c);
         totalCredits -= c.getCredits();
     }
 
-    //EFFECTS: returns a percentage which is weighted by credits and each course's
+    // EFFECTS: returns a percentage which is weighted by credits and each course's
     // overall percentage
     public double calculatePercentage() {
         if (totalCredits == 0) {
@@ -45,7 +45,7 @@ public class CourseList {
         }
     }
 
-    //EFFECTS: converts the student's overall percentage to a GPA on a 4.33 scale
+    // EFFECTS: converts the student's overall percentage to a GPA on a 4.33 scale
     public double converttoGPA() {
         double percentage = calculatePercentage();
         if (percentage >= 90) {
@@ -138,5 +138,11 @@ public class CourseList {
         return this.courses;
     }
 
+    public double getPercentage() {
+        return this.calculatePercentage();
+    }
 
+    public double getGPA() {
+        return this.converttoGPA();
+    }
 }
