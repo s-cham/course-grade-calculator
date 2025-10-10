@@ -65,7 +65,7 @@ public class CalculatorApp {
             listCourses();
         } else if (input.equals("m")) {
             manageAssignments();
-        } else if (input.equals("n")) {
+        } else if (input.equals("v")) {
             viewCourseGrade();
         } else if (input.equals("p")) {
             displayPercentage();
