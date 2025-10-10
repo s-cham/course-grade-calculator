@@ -22,13 +22,13 @@ public class Course {
     //REQUIRES: sum of all assignment weights <= 1
     //MODIFIES: this
     //EFFECTS: adds given assignment to a course's list of assignments
-    public void addAssignment() {
+    public void addAssignment(Assignment a) {
         //stub
     }
 
     //MODIFIES: this
     //EFFECTS: removes given assignment from a course's list of assignments
-    public void removeAssignment() {
+    public void removeAssignment(Assignment a) {
         //stub
     }
 
@@ -48,6 +48,10 @@ public class Course {
     }
 
     public int getCredits() {
+        return 0;
+    }
+
+    public double getPercentage() {
         return 0;
     }
 
