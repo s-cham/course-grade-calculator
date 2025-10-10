@@ -76,14 +76,14 @@ public class CourseListTest {
     }
 
     @Test
-    void testConvertToGPASingleCourse() {
+    void testConvertTogpaSingleCourse() {
         assertEquals(0, testCourseList.converttoGPA());
         testCourseList.addCourse(course1);
         assertEquals(4.33, testCourseList.converttoGPA());
     }
 
     @Test
-    void testConvertToGPAMultipleCourses() {
+    void testConvertTogpaMultipleCourses() {
         testCourseList.addCourse(course1);
         testCourseList.addCourse(course2);
         assertEquals(4.33, testCourseList.converttoGPA());

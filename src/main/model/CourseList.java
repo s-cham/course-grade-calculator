@@ -39,99 +39,28 @@ public class CourseList {
             return 0.0;
         } else {
             double total = 0.0;
-        for (Course c : courses) {
-            total += c.getPercentage() * c.getCredits();
-        }
-        return (total / totalCredits);
+            for (Course c : courses) {
+                total += c.getPercentage() * c.getCredits();
+            }
+            return (total / totalCredits);
         }
     }
 
     // EFFECTS: converts the student's overall percentage to a GPA on a 4.33 scale
     public double converttoGPA() {
         double percentage = calculatePercentage();
-        if (percentage >= 90) {
-            return 4.33;
-        } else if (percentage >= 89) {
-            return 4.30;
-        } else if (percentage >= 88) {
-            return 4.20;
-        } else if (percentage >= 87) {
-            return 4.10;
-        } else if (percentage >= 86) {
-            return 4.00;
-        } else if (percentage >= 85) {
-            return 3.95;
-        } else if (percentage >= 84) {
-            return 3.90;
-        } else if (percentage >= 83) {
-            return 3.85;
-        } else if (percentage >= 82) {
-            return 3.80;
-        } else if (percentage >= 81) {
-            return 3.75;
-        } else if (percentage >= 80) {
-            return 3.70;
-        } else if (percentage >= 79) {
-            return 3.60;
-        } else if (percentage >= 78) {
-            return 3.50;
-        } else if (percentage >= 77) {
-            return 3.40;
-        } else if (percentage >= 76) {
-            return 3.30;
-        } else if (percentage >= 75) {
-            return 3.20;
-        } else if (percentage >= 74) {
-            return 3.10;
-        } else if (percentage >= 73) {
-            return 3.00;
-        } else if (percentage >= 72) {
-            return 2.95;
-        } else if (percentage >= 71) {
-            return 2.90;
-        } else if (percentage >= 70) {
-            return 2.80;
-        } else if (percentage >= 69) {
-            return 2.70;
-        } else if (percentage >= 68) {
-            return 2.65;
-        } else if (percentage >= 67) {
-            return 2.60;
-        } else if (percentage >= 66) {
-            return 2.55;
-        } else if (percentage >= 65) {
-            return 2.50;
-        } else if (percentage >= 64) {
-            return 2.40;
-        } else if (percentage >= 63) {
-            return 2.30;
-        } else if (percentage >= 62) {
-            return 2.20;
-        } else if (percentage >= 61) {
-            return 2.10;
-        } else if (percentage >= 60) {
-            return 2.00;
-        } else if (percentage >= 59) {
-            return 1.90;
-        } else if (percentage >= 58) {
-            return 1.80;
-        } else if (percentage >= 57) {
-            return 1.70;
-        } else if (percentage >= 56) {
-            return 1.60;
-        } else if (percentage >= 55) {
-            return 1.50;
-        } else if (percentage >= 54) {
-            return 1.40;
-        } else if (percentage >= 53) {
-            return 1.30;
-        } else if (percentage >= 52) {
-            return 1.20;
-        } else if (percentage >= 51) {
-            return 1.10;
-        } else if (percentage >= 50) {
-            return 1.00;
-        } else return 0.0;
+        int[] thresholds = {90, 89, 88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78, 77, 76, 75, 74, 73, 72, 71, 70,
+            69, 68, 67, 66, 65, 64, 63, 62, 61, 60, 59, 58, 57, 56, 55, 54, 53, 52, 51, 50};
+        double[] gpas = {4.33, 4.30, 4.20, 4.10, 4.00, 3.95, 3.90, 3.85, 3.80, 3.75, 3.70, 3.60, 3.50, 3.40,
+            3.30, 3.20, 3.10, 3.00, 2.95, 2.90, 2.80, 2.70, 2.65, 2.60, 2.55, 2.50, 2.40, 2.30, 2.20, 2.10,
+            2.00, 1.90, 1.80, 1.70, 1.60, 1.50, 1.40, 1.30, 1.20, 1.10, 1.00};
+
+        for (int i = 0; i < thresholds.length; i++) {
+            if (percentage >= thresholds[i]) {
+                return gpas[i];
+            }
+        }
+        return 0.0;
     }
 
      // getters

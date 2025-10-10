@@ -57,33 +57,24 @@ public class CalculatorApp {
     // EFFECTS: processes the user's input in the main menu
     public void processMenuCommands(String input) {
         printDivider();
-        switch (input) {
-            case "a":
-                addCourse();
-                break;
-            case "r":
-                removeCourse();
-                break;
-            case "l":
-                listCourses();
-                break;
-            case "m":
-                manageAssignments();
-                break;
-            case "v":
-                viewCourseGrade();
-                break;
-            case "p":
-                displayPercentage();
-                break;
-            case "g":
-                displayGPA();
-                break;
-            case "q":
-                quitApplication();
-                break;
-            default:
-                System.out.println("Invalid option inputted. Please try again.");
+        if (input.equals("a")) {
+            addCourse();
+        } else if (input.equals("r")) {
+            removeCourse();
+        } else if (input.equals("l")) {
+            listCourses();
+        } else if (input.equals("m")) {
+            manageAssignments();
+        } else if (input.equals("n")) {
+            viewCourseGrade();
+        } else if (input.equals("p")) {
+            displayPercentage();
+        } else if (input.equals("g")) {
+            displayGPA();
+        } else if (input.equals("q")) {
+            quitApplication();
+        } else {
+            System.out.println("Invalid option inputted. Please try again.");
         }
         printDivider();
     }
