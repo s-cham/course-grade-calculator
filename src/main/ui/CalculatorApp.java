@@ -47,6 +47,7 @@ public class CalculatorApp {
         System.out.println("\tr: Remove a course");
         System.out.println("\tl: List all courses");
         System.out.println("\tm: Manage assignments for a course");
+        System.out.println("\tv: View grade for a single course (%)");
         System.out.println("\tp: Calculate overall percentage");
         System.out.println("\tg: Calculate overall GPA");
         System.out.println("\tq: Quit the application");
@@ -68,6 +69,9 @@ public class CalculatorApp {
                 break;
             case "m":
                 manageAssignments();
+                break;
+            case "v":
+                viewCourseGrade();
                 break;
             case "p":
                 displayPercentage();
@@ -135,6 +139,26 @@ public class CalculatorApp {
         }
     }
 
+    // EFFECTS: displays percentage grade for a given course
+    public void viewCourseGrade() {
+        System.out.println("Enter course name to view grade");
+        String name = this.scanner.nextLine();
+
+        Course courseToViewGrade = null;
+        for (Course c : courseList.getCourses()) {
+            if (c.getName().equals(name)) {
+                courseToViewGrade = c;
+                break;
+            }
+        }
+
+        if (courseToViewGrade != null) {
+            System.out.println(name + ": " + courseToViewGrade.getPercentage() + "%");
+        } else {
+            System.out.println("Course not found");
+        }
+    }
+
     // EFFECTS: displays overall weighted percentage weighted by credits
     public void displayPercentage() {
         double percentage = courseList.getPercentage();
@@ -160,7 +184,7 @@ public class CalculatorApp {
         System.out.println("Enter course name to manage assignments");
         String courseName = this.scanner.nextLine();
 
-        Course selectedCourse = null;
+        this.selectedCourse = null;
         for (Course c : courseList.getCourses()) {
             if (c.getName().equals(courseName)) {
                 selectedCourse = c;
@@ -170,6 +194,7 @@ public class CalculatorApp {
 
         if (selectedCourse == null) {
             System.out.println("Course not found");
+            return;
         }
         
         assignmentsIsRunning = true;
@@ -224,11 +249,11 @@ public class CalculatorApp {
         String name = this.scanner.nextLine();
 
         System.out.println("Enter grade (0-100):");
-        int grade = this.scanner.nextInt();
+        double grade = this.scanner.nextDouble();
         this.scanner.nextLine();
 
         System.out.println("Enter weight (0-1):");
-        int weight = this.scanner.nextInt();
+        double weight = this.scanner.nextDouble();
         this.scanner.nextLine();
 
         Assignment assignment = new Assignment(name, grade, weight);
@@ -266,7 +291,7 @@ public class CalculatorApp {
         } else {
             System.out.println("Your assignments:");
             for (Assignment a : selectedCourse.getAssignments()) {
-                System.out.println(a.getName() + " (" + a.getGrade() + " credits)" + a.getWeight() + " weight factor)");
+                System.out.println(a.getName() + " (" + a.getGrade() + "%, " + a.getWeight() + " weight factor)");
             }
         }
     }
