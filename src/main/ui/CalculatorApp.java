@@ -6,6 +6,9 @@ import java.util.Scanner;
 
 import model.*;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
+@ExcludeFromJacocoGeneratedReport
 // A calculator application that allows the user to input assignment/
 // course information to calculate course and overall grades
 public class CalculatorApp {
