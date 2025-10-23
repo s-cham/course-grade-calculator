@@ -28,7 +28,7 @@ public class JsonReaderTest extends JsonTest {
 
     @Test
     void testReaderEmptyCourseList() {
-        JsonReader reader = new JsonReader("./data/testReaderEmptyWorkRoom.json");
+        JsonReader reader = new JsonReader("./data/testReaderEmptyCourseList.json");
         try {
             CourseList cl = reader.read();
             assertEquals(0, cl.getCourses().size());
@@ -39,7 +39,7 @@ public class JsonReaderTest extends JsonTest {
 
     @Test
     void testReaderGeneralCourseList() {
-        JsonReader reader = new JsonReader("./data/testReaderGeneralWorkRoom.json");
+        JsonReader reader = new JsonReader("./data/testReaderGeneralCourseList.json");
         try {
             CourseList cl = reader.read();
             List<Course> courses = cl.getCourses();

@@ -13,7 +13,7 @@ public class CourseList {
     // EFFECTS: constructs a course list with no courses and
     // total credits set to 0
     public CourseList(List<Course> courses) {
-        this.courses = new ArrayList<>();
+        this.courses = courses;
         this.totalCredits = 0;
     }
 
