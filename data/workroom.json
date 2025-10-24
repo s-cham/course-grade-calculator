@@ -4,31 +4,31 @@
             {
                 "grade": 100,
                 "name": "final",
-                "weight": 0.6
+                "weight": 0.5
             },
             {
                 "grade": 90,
                 "name": "midterm",
-                "weight": 0.4
+                "weight": 0.5
             }
         ],
-        "credits": 4,
-        "name": "cpsc 210"
+        "credits": 3,
+        "name": "dsci 100"
     },
     {
         "assignments": [
             {
-                "grade": 90,
+                "grade": 100,
                 "name": "final",
-                "weight": 0.6
+                "weight": 0.7
             },
             {
-                "grade": 90,
+                "grade": 80,
                 "name": "midterm",
-                "weight": 0.4
+                "weight": 0.3
             }
         ],
         "credits": 3,
-        "name": "math 200"
+        "name": "stat 200"
     }
 ]}

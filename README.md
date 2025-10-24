@@ -40,11 +40,12 @@ in each course.
 for an individual course, as a percentage.
 - As a user, I want to be able to calculate my overall grade, 
 as a percentage and GPA, across all courses.
-- As a user, when I select the quit option from the application 
-menu, I want to be reminded to save all of my courses with their
+- As a user, at any point in the main menu of the application,
+I want to be able to save all of my courses with their
 names, credits, and corresponding assignments (and their names,
 grades, and weights) to a file, and have the option to do so or not.
-- As a user, when I start the application, I want to be given the 
+- As a user, when I start the application, and at any point in 
+the application's main menu, I want to be given the 
 option to load my courses with their names, credits, and 
 corresponding assignments (and their names, grades, and weights) 
 from a file.
