@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.stream.Stream;
 
 import org.json.*;
-import org.junit.platform.engine.support.filter.ClasspathScanningSupport;
 
 // Represents a reader that reads a CourseList from JSON data stored in file
 public class JsonReader {
@@ -76,7 +75,7 @@ public class JsonReader {
         String name = jsonObject.getString("name");
         double grade = jsonObject.getDouble("grade");
         double weight = jsonObject.getDouble("weight");
-        
+
         return new Assignment(name, grade, weight);
     }
 }

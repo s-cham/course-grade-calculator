@@ -46,14 +46,15 @@ public class JsonReaderTest extends JsonTest {
             assertEquals(2, courses.size());
             
             Course course1 = courses.get(0);
-            assertEquals("MATH 200", course1.getName());
-            assertEquals(3, course1.getCredits());
+            checkCourse("MATH 200", 3, course1);
             assertEquals(1, course1.getAssignments().size());
+            checkAssignment("Midterm 1", 90.0, 0.5, course1.getAssignments().get(0));
 
-            Assignment asssignment1 = course1.getAssignments().get(0);
-            assertEquals("Midterm 1", asssignment1.getName());
-            assertEquals(90.0, asssignment1.getGrade());
-            assertEquals(0.5, asssignment1.getWeight());
+            Course course2 = courses.get(1);
+            checkCourse("CPSC 210", 4, course2);
+            assertEquals(2, course2.getAssignments().size());
+            checkAssignment("Final", 90.0, 0.4, course2.getAssignments().get(0));
+
         } catch (IOException e) {
             fail("Couldn't read from file");
         }
