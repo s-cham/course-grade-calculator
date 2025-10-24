@@ -1,5 +1,10 @@
 package persistence;
+
+// Referenced from the JsonSerialization Demo
+// https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
+
 import model.CourseList;
+
 import org.json.JSONObject;
 
 import java.io.*;

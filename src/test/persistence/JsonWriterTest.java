@@ -1,5 +1,8 @@
 package persistence;
 
+// Referenced from the JsonSerialization Demo
+// https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
+
 import model.Assignment;
 import model.Course;
 import model.CourseList;
@@ -44,6 +47,7 @@ public class JsonWriterTest extends JsonTest {
         }
     }
 
+    @SuppressWarnings("methodlength")
     @Test
     void testWriterGeneralCourseList() {
         try {
