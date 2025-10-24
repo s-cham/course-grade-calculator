@@ -1,10 +1,14 @@
 package model;
 
+import org.json.JSONObject;
+import org.json.JSONArray;
+import persistence.Writable;
+
 import java.util.List;
 
 // Represents a course that has a name, list of assignments, and
 // number of credits
-public class Course {
+public class Course implements Writable {
 
     private String courseName;
     private List<Assignment> assignments;
@@ -60,4 +64,16 @@ public class Course {
         return this.calculatePercentage();
     }
 
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", courseName);
+        json.put("credits", credits);
+        JSONArray jsonAssignments = new JSONArray();
+        for (Assignment a : assignments) {
+            jsonAssignments.put(a.toJson());
+        }
+        json.put("assignments", jsonAssignments);
+        return json;
+    }
 }

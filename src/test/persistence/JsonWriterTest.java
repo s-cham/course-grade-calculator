@@ -49,7 +49,7 @@ public class JsonWriterTest extends JsonTest {
         try {
 
             List<Assignment> assignmentsMath = new ArrayList<>();
-            assignmentsMath.add(new Assignment("Miderm 1", 90.0, 0.5));
+            assignmentsMath.add(new Assignment("Midterm 1", 90.0, 0.5));
             Course course1 = new Course("MATH 200", assignmentsMath, 3);
 
             List<Assignment> assignmentsCS = new ArrayList<>();

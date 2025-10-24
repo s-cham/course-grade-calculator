@@ -1,7 +1,10 @@
 package model;
 
+import org.json.JSONObject;
+import persistence.Writable;
+
 // Represents an assignment that has a name, grade, and weight
-public class Assignment {
+public class Assignment implements Writable {
 
     private String assignmentName;
     private double assignmentGrade;
@@ -30,4 +33,12 @@ public class Assignment {
         return this.weight;
     }
 
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", assignmentName);
+        json.put("grade", assignmentGrade);
+        json.put("weight", weight);
+        return json;
+    }
 }

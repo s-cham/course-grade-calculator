@@ -1,11 +1,15 @@
 package model;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
+
 import java.util.ArrayList;
 import java.util.List;
 
 // Represents a course list that has a list of courses and 
 // total number of credits
-public class CourseList {
+public class CourseList implements Writable {
 
     private List<Course> courses;
     private int totalCredits;
@@ -74,5 +78,16 @@ public class CourseList {
 
     public double getGPA() {
         return this.converttoGPA();
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        JSONArray jsonCourses = new JSONArray();
+        for (Course c : courses) {
+            jsonCourses.put(c.toJson());
+        }
+        json.put("courses", jsonCourses);
+        return json;
     }
 }
