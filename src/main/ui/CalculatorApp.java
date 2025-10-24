@@ -1,10 +1,17 @@
 package ui;
 
+// Referenced from the JsonSerialization Demo
+// https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
+
+import model.*;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-
-import model.*;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
@@ -20,12 +27,18 @@ public class CalculatorApp {
     private Course selectedCourse;
     private boolean assignmentsIsRunning;
 
+    private static final String JSON_STORE = "./data/workroom.json";
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+
     // MODIFIES: this
     // EFFECT: creates an instance of the CalculatorApp console ui application
     public CalculatorApp() {
         this.courseList = new CourseList(new ArrayList<>());
         this.scanner = new Scanner(System.in);
         this.isProgramRunning = true;
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
 
         printDivider();
         System.out.println("Welcome to the Grade Calculator App!");
@@ -53,10 +66,13 @@ public class CalculatorApp {
         System.out.println("\tv: View grade for a single course (%)");
         System.out.println("\tp: Calculate overall percentage");
         System.out.println("\tg: Calculate overall GPA");
+        System.out.println("\ts -> save course list to file");
+        System.out.println("\tL -> load course list from file");
         System.out.println("\tq: Quit the application");
         printDivider();
     }
 
+    @SuppressWarnings("methodlength")
     // EFFECTS: processes the user's input in the main menu
     public void processMenuCommands(String input) {
         printDivider();
@@ -74,6 +90,10 @@ public class CalculatorApp {
             displayPercentage();
         } else if (input.equals("g")) {
             displayGPA();
+        } else if (input.equals("s")) {
+            saveCourseList();
+        } else if (input.equals("L")) {
+            loadCourseList();
         } else if (input.equals("q")) {
             quitApplication();
         } else {
@@ -287,6 +307,29 @@ public class CalculatorApp {
             for (Assignment a : selectedCourse.getAssignments()) {
                 System.out.println(a.getName() + " (" + a.getGrade() + "%, " + a.getWeight() + " weight factor)");
             }
+        }
+    }
+
+    // EFFECTS: saves the courseList to file
+    private void saveCourseList() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(courseList);
+            jsonWriter.close();
+            System.out.println("Saved course list to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads courseList from file
+    private void loadCourseList() {
+        try {
+            courseList = jsonReader.read();
+            System.out.println("Loaded course list from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
         }
     }
 

@@ -1,6 +1,8 @@
 package persistence;
 
-import model.Assignment;
+// Referenced from the JsonSerialization Demo
+// https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
+
 import model.Course;
 import model.CourseList;
 import org.junit.jupiter.api.Test;

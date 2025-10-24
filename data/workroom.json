@@ -1,0 +1,27 @@
+{"courses": [
+    {
+        "assignments": [{
+            "grade": 100,
+            "name": "final",
+            "weight": 1
+        }],
+        "credits": 4,
+        "name": "cpsc 210"
+    },
+    {
+        "assignments": [
+            {
+                "grade": 90,
+                "name": "final",
+                "weight": 0.5
+            },
+            {
+                "grade": 50,
+                "name": "final2",
+                "weight": 0.5
+            }
+        ],
+        "credits": 3,
+        "name": "math 200"
+    }
+]}
