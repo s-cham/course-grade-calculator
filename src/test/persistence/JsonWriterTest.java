@@ -68,26 +68,17 @@ public class JsonWriterTest extends JsonTest {
 
             JsonReader reader = new JsonReader("./data/testWriterGeneralCourseList.json");
             cl = reader.read();
+            
             List<Course> checkCourses = cl.getCourses();
             assertEquals(2, checkCourses.size());
 
             Course checkCourse1 = checkCourses.get(0);
-            assertEquals("MATH 200", checkCourse1.getName());
-            assertEquals(3, checkCourse1.getCredits());
-            assertEquals(1, checkCourse1.getAssignments().size());
-            Assignment assignment1 = checkCourse1.getAssignments().get(0);
-            assertEquals("Midterm 1", assignment1.getName());
-            assertEquals(90.0, assignment1.getGrade());
-            assertEquals(0.5, assignment1.getWeight());
+            checkCourse("MATH 200", 3, checkCourse1);
+            checkAssignment("Midterm 1", 90.0, 0.5, checkCourse1.getAssignments().get(0));
 
             Course checkCourse2 = checkCourses.get(1);
-            assertEquals("CPSC 210", checkCourse2.getName());
-            assertEquals(4, checkCourse2.getCredits());
-            assertEquals(1, checkCourse2.getAssignments().size()); 
-            Assignment assignment2 = checkCourse2.getAssignments().get(0);
-            assertEquals("Final", assignment2.getName());
-            assertEquals(90.0, assignment2.getGrade());
-            assertEquals(0.4, assignment2.getWeight());
+            checkCourse("CPSC 210", 4, checkCourse2);
+            checkAssignment("Final", 90.0, 0.4, checkCourse2.getAssignments().get(0));
 
         } catch (IOException e) {
             fail("Exception should not have been thrown");
