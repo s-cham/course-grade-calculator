@@ -18,6 +18,9 @@ public class CourseList implements Writable {
     public CourseList(List<Course> courses) {
         this.courses = courses;
         this.totalCredits = 0;
+        for (Course c : courses) {
+            this.totalCredits += c.getCredits();
+        }
     }
 
     // REQUIRES: the course is not already in the list of courses
@@ -50,7 +53,7 @@ public class CourseList implements Writable {
     }
 
     // EFFECTS: converts the student's overall percentage to a GPA on a 4.33 scale
-    public double converttoGPA() {
+    public double convertToGPA() {
         double percentage = calculatePercentage();
         int[] thresholds = {90, 89, 88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78, 77, 76, 75, 74, 73, 72, 71, 70,
             69, 68, 67, 66, 65, 64, 63, 62, 61, 60, 59, 58, 57, 56, 55, 54, 53, 52, 51, 50};
@@ -76,7 +79,7 @@ public class CourseList implements Writable {
     }
 
     public double getGPA() {
-        return this.converttoGPA();
+        return this.convertToGPA();
     }
 
     @Override
