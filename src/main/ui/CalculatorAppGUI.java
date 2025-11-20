@@ -10,6 +10,8 @@ import org.json.JSONWriter;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class CalculatorAppGUI extends JFrame implements ActionListener {
@@ -19,7 +21,7 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
     private static final String JSON_STORE = "./data/workroom.json";
 
     public static final int WIDTH = 800;
-	public static final int HEIGHT = 600;
+    public static final int HEIGHT = 600;
 
     private JPanel mainPanel;
     private DefaultListModel<String> courseListModel;
@@ -28,7 +30,7 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
     private JLabel percentageLabel;
     private JLabel imageLabel;
 
-    //EFFECTS: constructs Calculator App GUI
+    // EFFECTS: constructs Calculator App GUI
     public CalculatorAppGUI() {
         super("CalculatorApp");
         courseList = new CourseList(new ArrayList<>());
@@ -36,11 +38,12 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         jsonReader = new JsonReader(JSON_STORE);
         initializeGraphics();
         loadOnStart();
-	}
+    }
 
-    //MODIFIES: this
-    // EFFECTS:  draws the JFrame window where this CalculatorApp will operate, and populates the tools to be used
-    //           to manipulate this drawing
+    // MODIFIES: this
+    // EFFECTS: draws the JFrame window where this CalculatorApp will operate, and
+    // populates the tools to be used
+    // to manipulate this drawing
     private void initializeGraphics() {
         setLayout(new BorderLayout());
         setMinimumSize(new Dimension(WIDTH, HEIGHT));
@@ -52,13 +55,14 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         createButtonPanel();
     }
 
-    //MODIFIES:
-    //EFFECTS: creates the main panel with course list and corresponding info
+    // MODIFIES:
+    // EFFECTS: creates the main panel with course list and corresponding info
     private void createMainPanel() {
         mainPanel = new JPanel();
         mainPanel.setLayout(new BorderLayout());
         mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
+        // title and image
         JPanel titlePanel = new JPanel();
         titlePanel.setLayout(new BoxLayout(titlePanel, BoxLayout.Y_AXIS));
         JLabel titleLabel = new JLabel("Course Grade Calculator");
@@ -72,6 +76,7 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         titlePanel.add(Box.createVerticalStrut(10));
         titlePanel.add(imageLabel);
 
+        // course list
         JPanel courseListPanel = new JPanel(new BorderLayout());
         courseListPanel.setBorder(BorderFactory.createTitledBorder("Your Courses"));
         courseListModel = new DefaultListModel<>();
@@ -80,11 +85,12 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         courseJList.setFont(new Font("Monospaced", Font.PLAIN, 12));
         JScrollPane scrollPane = new JScrollPane(courseJList);
         scrollPane.setPreferredSize(new Dimension(700, 300));
-        
+
         courseListPanel.add(scrollPane, BorderLayout.CENTER);
 
+        // info for courses
         JPanel infoPanel = new JPanel();
-        infoPanel.setLayout(new GridLayout(2,1,5, 5));
+        infoPanel.setLayout(new GridLayout(2, 1, 5, 5));
         infoPanel.setBorder(BorderFactory.createTitledBorder("Overall Statistics"));
         percentageLabel = new JLabel("Overall Percentage: 0.0%");
         percentageLabel.setFont(new Font("Arial", Font.BOLD, 16));
@@ -101,12 +107,12 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         add(mainPanel, BorderLayout.CENTER);
     }
 
-    //MODIFIES: this
-    //EFFECTS: creates a button panel with all the action related buttons
+    // MODIFIES: this
+    // EFFECTS: creates a button panel with all the action related buttons
     private void createButtonPanel() {
         JPanel buttonPanel = new JPanel();
-		buttonPanel.setLayout(new GridLayout(1,4,10, 10));
-		buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        buttonPanel.setLayout(new GridLayout(1, 4, 10, 10));
+        buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JButton addCourseButton = new JButton("Add Course");
         addCourseButton.setActionCommand("addCourse");
@@ -132,8 +138,16 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         add(buttonPanel, BorderLayout.SOUTH);
     }
 
+    // EFFECTS: prompts user to load in data upon start up
     private void loadOnStart() {
-        //
+        int response = JOptionPane.showConfirmDialog(
+                this,
+                "Would you like to load saved data?",
+                "Load Data",
+                JOptionPane.YES_NO_OPTION);
+        if (response == JOptionPane.YES_OPTION) {
+            loadCourseList();
+        }
     }
 
     private void addCourse() {
@@ -148,22 +162,52 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         //
     }
 
+    //EFFECTS: saves the course list to stored data
     private void saveCourseList() {
-        //
+        try {
+            jsonWriter.open();
+            jsonWriter.write(courseList);
+            jsonWriter.close();
+            JOptionPane.showMessageDialog(this, "Data successfully saved to: " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            JOptionPane.showMessageDialog(this, "Unable to save file: " + JSON_STORE);
+        }
     }
 
+    //MODIFIES: this
+    //EFFECTS: loads the course list from stored data
     private void loadCourseList() {
-        //
+        try {
+            courseList = jsonReader.read();
+            updateCourseListDisplay();
+            JOptionPane.showMessageDialog(this, "Data successfully loaded from: " + JSON_STORE);
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Unable to load file: " + JSON_STORE);
+        }
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
+        String actionCommand = e.getActionCommand();
+
+        switch (actionCommand) {
+            case "addCourse":
+            addCourse();
+            break;
+            case "addAssignment":
+            addAssignment();
+            break;
+            case "saveData":
+            saveCourseList();
+            break;
+            case "loadData":
+            loadCourseList();
+            break;
+        }
     }
 
     // starts the application
-	public static void main(String[] args) {
-		new CalculatorAppGUI();
-	}
+    public static void main(String[] args) {
+        new CalculatorAppGUI();
+    }
 }
