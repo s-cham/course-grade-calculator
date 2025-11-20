@@ -26,9 +26,19 @@
                 "grade": 80,
                 "name": "midterm",
                 "weight": 0.3
+            },
+            {
+                "grade": 90,
+                "name": "asdf",
+                "weight": 1
             }
         ],
         "credits": 3,
         "name": "stat 200"
+    },
+    {
+        "assignments": [],
+        "credits": 3,
+        "name": "CPSC 210"
     }
 ]}
