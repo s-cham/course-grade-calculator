@@ -4,9 +4,6 @@ import model.*;
 import persistence.*;
 
 import javax.swing.*;
-import javax.swing.border.Border;
-
-import org.json.JSONWriter;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -20,8 +17,8 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
     private JsonReader jsonReader;
     private static final String JSON_STORE = "./data/workroom.json";
 
-    public static final int WIDTH = 800;
-    public static final int HEIGHT = 600;
+    public static final int WIDTH = 600;
+    public static final int HEIGHT = 500;
 
     private JPanel mainPanel;
     private DefaultListModel<String> courseListModel;
@@ -173,6 +170,7 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
             int credits = Integer.parseInt(creditsField.getText());
             if (name.isEmpty() || credits <= 0) {
                 JOptionPane.showMessageDialog(this, "Invalid input, please try again.");
+                return;
             }
 
             Course course = new Course(name, new ArrayList<>(), credits);
@@ -185,7 +183,71 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
     // MODIFIES: this
     // EFFECTS: prompts user to add a new assignment to a course
     private void addAssignment() {
-        //
+        if (courseList.getCourses().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No courses available, add a course first.");
+            return;
+        }
+
+        //select a course
+        String[] courseNames = courseList.getCourses().stream()
+                .map(Course::getName)
+                .toArray(String[]::new);
+        String selectCourseName = (String) JOptionPane.showInputDialog(
+                this,
+                "Select a course:",
+                "Add assignment",
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                courseNames,
+                courseNames[0]);
+        if (selectCourseName == null) {
+            return;
+        }
+
+        //find the selected course
+        Course selectedCourse = null;
+        for (Course c : courseList.getCourses()) {
+            if (c.getName().equals(selectCourseName)) {
+                selectedCourse = c;
+            }
+        }
+        if (selectedCourse == null) {
+            return;
+        }
+
+        //gets assignment details
+        JTextField nameField = new JTextField();
+        JTextField gradeField = new JTextField();
+        JTextField weightField = new JTextField();
+        JPanel assignmentPanel = new JPanel(new GridLayout(3, 2, 5, 5));
+
+        assignmentPanel.add(new JLabel("Assignment Name:"));
+        assignmentPanel.add(nameField);
+        assignmentPanel.add(new JLabel("Grade (0-100)"));
+        assignmentPanel.add(gradeField);
+        assignmentPanel.add(new JLabel("Weight (0-1):"));
+        assignmentPanel.add(weightField);
+
+        int response = JOptionPane.showConfirmDialog(
+                this,
+                assignmentPanel,
+                "Add New Assignment to " + selectCourseName,
+                JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE);
+        if (response == JOptionPane.OK_OPTION) {
+            String name = nameField.getText();
+            double grade = Double.parseDouble(gradeField.getText());
+            double weight = Double.parseDouble(weightField.getText());
+            if (name.isEmpty() || grade < 0 || grade > 100 || weight <= 0 || weight > 1) {
+                JOptionPane.showMessageDialog(this, "Invalid input, please try again.");
+                return;
+            }
+
+            Assignment assignment = new Assignment(name, grade, weight);
+            selectedCourse.addAssignment(assignment);
+            updateCourseListDisplay();
+            JOptionPane.showMessageDialog(this, "Course added successfully!");
+        }
     }
 
     // MODIIFES: this
