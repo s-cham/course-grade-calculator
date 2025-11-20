@@ -150,8 +150,8 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         }
     }
 
-    //MODIFIES: this
-    //EFFECTS: prompts user to add a new course to the course list
+    // MODIFIES: this
+    // EFFECTS: prompts user to add a new course to the course list
     private void addCourse() {
         JTextField nameField = new JTextField();
         JTextField creditsField = new JTextField();
@@ -182,15 +182,27 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: prompts user to add a new assignment to a course
     private void addAssignment() {
         //
     }
 
+    // MODIIFES: this
+    // EFFECTS: adds loaded data to course list
     private void updateCourseListDisplay() {
-        //
+        courseListModel.clear();
+
+        for (Course c : courseList.getCourses()) {
+            courseListModel.addElement(String.format("%-30s | %d credits | %.2f%%",
+                    c.getName(), c.getCredits(), c.getPercentage()));
+        }
+
+        percentageLabel.setText(String.format("Overall Percentage: %.2f%%", courseList.getPercentage()));
+        gpaLabel.setText(String.format("Overall GPA: %.2f", courseList.getGPA()));
     }
 
-    //EFFECTS: saves the course list to stored data
+    // EFFECTS: saves the course list to stored data
     private void saveCourseList() {
         try {
             jsonWriter.open();
@@ -202,8 +214,8 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         }
     }
 
-    //MODIFIES: this
-    //EFFECTS: loads the course list from stored data
+    // MODIFIES: this
+    // EFFECTS: loads the course list from stored data
     private void loadCourseList() {
         try {
             courseList = jsonReader.read();
@@ -220,17 +232,17 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
 
         switch (actionCommand) {
             case "addCourse":
-            addCourse();
-            break;
+                addCourse();
+                break;
             case "addAssignment":
-            addAssignment();
-            break;
+                addAssignment();
+                break;
             case "saveData":
-            saveCourseList();
-            break;
+                saveCourseList();
+                break;
             case "loadData":
-            loadCourseList();
-            break;
+                loadCourseList();
+                break;
         }
     }
 
