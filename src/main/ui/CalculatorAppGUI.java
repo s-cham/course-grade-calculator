@@ -150,8 +150,36 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         }
     }
 
+    //MODIFIES: this
+    //EFFECTS: prompts user to add a new course to the course list
     private void addCourse() {
-        //
+        JTextField nameField = new JTextField();
+        JTextField creditsField = new JTextField();
+        JPanel coursePanel = new JPanel(new GridLayout(2, 2, 5, 5));
+
+        coursePanel.add(new JLabel("Course Name:"));
+        coursePanel.add(nameField);
+        coursePanel.add(new JLabel("Credits:"));
+        coursePanel.add(creditsField);
+
+        int response = JOptionPane.showConfirmDialog(
+                this,
+                coursePanel,
+                "Add New Course",
+                JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE);
+        if (response == JOptionPane.OK_OPTION) {
+            String name = nameField.getText();
+            int credits = Integer.parseInt(creditsField.getText());
+            if (name.isEmpty() || credits <= 0) {
+                JOptionPane.showMessageDialog(this, "Invalid input, please try again.");
+            }
+
+            Course course = new Course(name, new ArrayList<>(), credits);
+            courseList.addCourse(course);
+            updateCourseListDisplay();
+            JOptionPane.showMessageDialog(this, "Course added successfully!");
+        }
     }
 
     private void addAssignment() {
