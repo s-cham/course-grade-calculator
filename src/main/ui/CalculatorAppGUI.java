@@ -4,6 +4,7 @@ import model.*;
 import persistence.*;
 
 import javax.swing.*;
+import javax.swing.border.Border;
 
 import org.json.JSONWriter;
 
@@ -52,13 +53,83 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
     }
 
     //MODIFIES:
-    //EFFECTS: ** find an example of something like this method*
+    //EFFECTS: creates the main panel with course list and corresponding info
     private void createMainPanel() {
-        //
+        mainPanel = new JPanel();
+        mainPanel.setLayout(new BorderLayout());
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        JPanel titlePanel = new JPanel();
+        titlePanel.setLayout(new BoxLayout(titlePanel, BoxLayout.Y_AXIS));
+        JLabel titleLabel = new JLabel("Course Grade Calculator");
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
+        titleLabel.setAlignmentX(CENTER_ALIGNMENT);
+        ImageIcon icon = new ImageIcon("https://img1.picmix.com/output/stamp/normal/9/7/7/2/2732779_a52fc.png");
+        imageLabel = new JLabel(icon);
+        imageLabel.setAlignmentX(CENTER_ALIGNMENT);
+
+        titlePanel.add(titleLabel);
+        titlePanel.add(Box.createVerticalStrut(10));
+        titlePanel.add(imageLabel);
+
+        JPanel courseListPanel = new JPanel(new BorderLayout());
+        courseListPanel.setBorder(BorderFactory.createTitledBorder("Your Courses"));
+        courseListModel = new DefaultListModel<>();
+        courseJList = new JList<>(courseListModel);
+        courseJList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        courseJList.setFont(new Font("Monospaced", Font.PLAIN, 12));
+        JScrollPane scrollPane = new JScrollPane(courseJList);
+        scrollPane.setPreferredSize(new Dimension(700, 300));
+        
+        courseListPanel.add(scrollPane, BorderLayout.CENTER);
+
+        JPanel infoPanel = new JPanel();
+        infoPanel.setLayout(new GridLayout(2,1,5, 5));
+        infoPanel.setBorder(BorderFactory.createTitledBorder("Overall Statistics"));
+        percentageLabel = new JLabel("Overall Percentage: 0.0%");
+        percentageLabel.setFont(new Font("Arial", Font.BOLD, 16));
+        gpaLabel = new JLabel("Overall GPA: 0.0");
+        percentageLabel.setFont(new Font("Arial", Font.BOLD, 16));
+
+        infoPanel.add(percentageLabel);
+        infoPanel.add(gpaLabel);
+
+        mainPanel.add(titlePanel, BorderLayout.NORTH);
+        mainPanel.add(courseListPanel, BorderLayout.CENTER);
+        mainPanel.add(infoPanel, BorderLayout.SOUTH);
+
+        add(mainPanel, BorderLayout.CENTER);
     }
 
+    //MODIFIES: this
+    //EFFECTS: creates a button panel with all the action related buttons
     private void createButtonPanel() {
-        //
+        JPanel buttonPanel = new JPanel();
+		buttonPanel.setLayout(new GridLayout(1,4,10, 10));
+		buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        JButton addCourseButton = new JButton("Add Course");
+        addCourseButton.setActionCommand("addCourse");
+        addCourseButton.addActionListener(this);
+
+        JButton addAssignmentButton = new JButton("Add Assignment");
+        addAssignmentButton.setActionCommand("addAssignment");
+        addAssignmentButton.addActionListener(this);
+
+        JButton saveButton = new JButton("Save Data");
+        saveButton.setActionCommand("saveData");
+        addAssignmentButton.addActionListener(this);
+
+        JButton loadButton = new JButton("Load Data");
+        loadButton.setActionCommand("loadData");
+        loadButton.addActionListener(this);
+
+        buttonPanel.add(addCourseButton);
+        buttonPanel.add(addAssignmentButton);
+        buttonPanel.add(saveButton);
+        buttonPanel.add(loadButton);
+
+        add(buttonPanel, BorderLayout.SOUTH);
     }
 
     private void loadOnStart() {
