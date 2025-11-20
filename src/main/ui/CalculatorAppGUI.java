@@ -58,6 +58,7 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         mainPanel = new JPanel();
         mainPanel.setLayout(new BorderLayout());
         mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        //mainPanel.setBackground(Color.PINK);
 
         // title and image
         JPanel titlePanel = new JPanel();
@@ -270,9 +271,9 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
             jsonWriter.open();
             jsonWriter.write(courseList);
             jsonWriter.close();
-            JOptionPane.showMessageDialog(this, "Data successfully saved to: " + JSON_STORE);
+            JOptionPane.showMessageDialog(this, "Data successfully saved");
         } catch (FileNotFoundException e) {
-            JOptionPane.showMessageDialog(this, "Unable to save file: " + JSON_STORE);
+            JOptionPane.showMessageDialog(this, "Unable to save file");
         }
     }
 
@@ -282,9 +283,9 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         try {
             courseList = jsonReader.read();
             updateCourseListDisplay();
-            JOptionPane.showMessageDialog(this, "Data successfully loaded from: " + JSON_STORE);
+            JOptionPane.showMessageDialog(this, "Data successfully loaded");
         } catch (IOException e) {
-            JOptionPane.showMessageDialog(this, "Unable to load file: " + JSON_STORE);
+            JOptionPane.showMessageDialog(this, "Unable to load file");
         }
     }
 
