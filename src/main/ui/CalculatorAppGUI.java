@@ -44,12 +44,14 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
     private void initializeGraphics() {
         setLayout(new BorderLayout());
         setMinimumSize(new Dimension(WIDTH, HEIGHT));
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
-        setVisible(true);
-        pack();
+        
         createMainPanel();
         createButtonPanel();
+       
+        // pack();
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setVisible(true);
     }
 
     // MODIFIES:
@@ -57,17 +59,19 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
     private void createMainPanel() {
         mainPanel = new JPanel();
         mainPanel.setLayout(new BorderLayout());
-        mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        //mainPanel.setBackground(Color.PINK);
+        mainPanel.setBackground(Color.decode("#cadeb5ff"));
 
         // title and image
         JPanel titlePanel = new JPanel();
         titlePanel.setLayout(new BoxLayout(titlePanel, BoxLayout.Y_AXIS));
         JLabel titleLabel = new JLabel("Course Grade Calculator");
-        titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
+        titleLabel.setFont(new Font("HelveticaNeue", Font.BOLD, 24));
         titleLabel.setAlignmentX(CENTER_ALIGNMENT);
-        ImageIcon icon = new ImageIcon("https://img1.picmix.com/output/stamp/normal/9/7/7/2/2732779_a52fc.png");
-        imageLabel = new JLabel(icon);
+        ImageIcon icon = new ImageIcon("data/frog2.png");
+        Image originalImage = icon.getImage();
+        Image scaledImage = originalImage.getScaledInstance(70, 70, Image.SCALE_SMOOTH);
+        ImageIcon scaledIcon = new ImageIcon(scaledImage);
+        imageLabel = new JLabel(scaledIcon);
         imageLabel.setAlignmentX(CENTER_ALIGNMENT);
 
         titlePanel.add(titleLabel);
@@ -122,7 +126,7 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
 
         JButton saveButton = new JButton("Save Data");
         saveButton.setActionCommand("saveData");
-        addAssignmentButton.addActionListener(this);
+        saveButton.addActionListener(this);
 
         JButton loadButton = new JButton("Load Data");
         loadButton.setActionCommand("loadData");
@@ -210,6 +214,7 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         for (Course c : courseList.getCourses()) {
             if (c.getName().equals(selectCourseName)) {
                 selectedCourse = c;
+                break;
             }
         }
         if (selectedCourse == null) {
