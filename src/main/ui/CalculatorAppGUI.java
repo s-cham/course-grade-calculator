@@ -11,6 +11,8 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 
+// CalculatorAppGUI represents a graphical user interface for 
+// calculator application. 
 public class CalculatorAppGUI extends JFrame implements ActionListener {
     private CourseList courseList;
     private JsonWriter jsonWriter;
@@ -44,28 +46,25 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
     private void initializeGraphics() {
         setLayout(new BorderLayout());
         setMinimumSize(new Dimension(WIDTH, HEIGHT));
-        
+
         createMainPanel();
         createButtonPanel();
-       
-        // pack();
+
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setVisible(true);
     }
 
-    // MODIFIES:
+    // MODIFIES: this
     // EFFECTS: creates the main panel with course list and corresponding info
     private void createMainPanel() {
         mainPanel = new JPanel();
         mainPanel.setLayout(new BorderLayout());
-        mainPanel.setBackground(Color.decode("#cadeb5ff"));
 
-        // title and image
         JPanel titlePanel = new JPanel();
         titlePanel.setLayout(new BoxLayout(titlePanel, BoxLayout.Y_AXIS));
         JLabel titleLabel = new JLabel("Course Grade Calculator");
-        titleLabel.setFont(new Font("HelveticaNeue", Font.BOLD, 24));
+        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 24));
         titleLabel.setAlignmentX(CENTER_ALIGNMENT);
         ImageIcon icon = new ImageIcon("data/frog2.png");
         Image originalImage = icon.getImage();
@@ -75,32 +74,33 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         imageLabel.setAlignmentX(CENTER_ALIGNMENT);
 
         titlePanel.add(titleLabel);
-        titlePanel.add(Box.createVerticalStrut(10));
         titlePanel.add(imageLabel);
+        titlePanel.setBackground(Color.decode("#d9e5cb"));
 
-        // course list
-        JPanel courseListPanel = new JPanel(new BorderLayout());
+        JPanel courseListPanel = new JPanel();
+        courseListPanel.setLayout(new BorderLayout());
         courseListPanel.setBorder(BorderFactory.createTitledBorder("Your Courses"));
         courseListModel = new DefaultListModel<>();
         courseJList = new JList<>(courseListModel);
-        courseJList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         courseJList.setFont(new Font("Monospaced", Font.PLAIN, 12));
+        courseJList.setBackground(Color.decode("#fbfcf1"));
         JScrollPane scrollPane = new JScrollPane(courseJList);
         scrollPane.setPreferredSize(new Dimension(700, 300));
 
         courseListPanel.add(scrollPane, BorderLayout.CENTER);
+        courseListPanel.setBackground(Color.decode("#d9e5cb"));
 
-        // info for courses
         JPanel infoPanel = new JPanel();
         infoPanel.setLayout(new GridLayout(2, 1, 5, 5));
-        infoPanel.setBorder(BorderFactory.createTitledBorder("Overall Statistics"));
+        infoPanel.setBorder(BorderFactory.createTitledBorder("Your Statistics"));
         percentageLabel = new JLabel("Overall Percentage: 0.0%");
-        percentageLabel.setFont(new Font("Arial", Font.BOLD, 16));
+        percentageLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
         gpaLabel = new JLabel("Overall GPA: 0.0");
-        percentageLabel.setFont(new Font("Arial", Font.BOLD, 16));
+        percentageLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
 
         infoPanel.add(percentageLabel);
         infoPanel.add(gpaLabel);
+        infoPanel.setBackground(Color.decode("#d9e5cb"));
 
         mainPanel.add(titlePanel, BorderLayout.NORTH);
         mainPanel.add(courseListPanel, BorderLayout.CENTER);
@@ -110,7 +110,7 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
     }
 
     // MODIFIES: this
-    // EFFECTS: creates a button panel with all the action related buttons
+    // EFFECTS: creates a button panel with the action related buttons
     private void createButtonPanel() {
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new GridLayout(1, 4, 10, 10));
@@ -136,6 +136,7 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         buttonPanel.add(addAssignmentButton);
         buttonPanel.add(saveButton);
         buttonPanel.add(loadButton);
+        buttonPanel.setBackground(Color.decode("#d9e5cb"));
 
         add(buttonPanel, BorderLayout.SOUTH);
     }
@@ -167,7 +168,7 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         int response = JOptionPane.showConfirmDialog(
                 this,
                 coursePanel,
-                "Add New Course",
+                "Add Course",
                 JOptionPane.OK_CANCEL_OPTION,
                 JOptionPane.PLAIN_MESSAGE);
         if (response == JOptionPane.OK_OPTION) {
@@ -193,11 +194,10 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
             return;
         }
 
-        //select a course
         String[] courseNames = courseList.getCourses().stream()
                 .map(Course::getName)
                 .toArray(String[]::new);
-        String selectCourseName = (String) JOptionPane.showInputDialog(
+        String selectedCourseName = (String) JOptionPane.showInputDialog(
                 this,
                 "Select a course:",
                 "Add assignment",
@@ -205,23 +205,15 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
                 null,
                 courseNames,
                 courseNames[0]);
-        if (selectCourseName == null) {
-            return;
-        }
 
-        //find the selected course
         Course selectedCourse = null;
         for (Course c : courseList.getCourses()) {
-            if (c.getName().equals(selectCourseName)) {
+            if (c.getName().equals(selectedCourseName)) {
                 selectedCourse = c;
                 break;
             }
         }
-        if (selectedCourse == null) {
-            return;
-        }
 
-        //gets assignment details
         JTextField nameField = new JTextField();
         JTextField gradeField = new JTextField();
         JTextField weightField = new JTextField();
@@ -231,13 +223,13 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         assignmentPanel.add(nameField);
         assignmentPanel.add(new JLabel("Grade (0-100)"));
         assignmentPanel.add(gradeField);
-        assignmentPanel.add(new JLabel("Weight (0-1):"));
+        assignmentPanel.add(new JLabel("Weight (0 < w ≤ 1):"));
         assignmentPanel.add(weightField);
 
         int response = JOptionPane.showConfirmDialog(
                 this,
                 assignmentPanel,
-                "Add New Assignment to " + selectCourseName,
+                "Add Assignment to: " + selectedCourseName,
                 JOptionPane.OK_CANCEL_OPTION,
                 JOptionPane.PLAIN_MESSAGE);
         if (response == JOptionPane.OK_OPTION) {
@@ -257,12 +249,12 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
     }
 
     // MODIIFES: this
-    // EFFECTS: adds loaded data to course list
+    // EFFECTS: adds new data to course list
     private void updateCourseListDisplay() {
         courseListModel.clear();
 
         for (Course c : courseList.getCourses()) {
-            courseListModel.addElement(String.format("%-30s | %d credits | %.2f%%",
+            courseListModel.addElement(String.format("%-30s   |   %d credits   |   %.2f%%",
                     c.getName(), c.getCredits(), c.getPercentage()));
         }
 
@@ -295,6 +287,7 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
     }
 
     @Override
+    // EFFECTS: handles different button click events
     public void actionPerformed(ActionEvent e) {
         String actionCommand = e.getActionCommand();
 
