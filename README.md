@@ -49,3 +49,30 @@ the application's main menu, I want to be given the
 option to load my courses with their names, credits, and 
 corresponding assignments (and their names, grades, and weights) 
 from a file.
+
+## Instructions for End User
+- You can view the panel that displays the courses that have been
+added to the course list by opening the application and viewing the large
+list panel in the main window, titled "Your Courses". Each entry shows
+the course name and numbers of credits.
+- You can generate the first required action related to the user story 
+add courses to my list of courses and specify their course names and number of credits"
+ by clicking the "Add Course" button in the bottom button panel, and 
+ inputting the respective course information.
+- You can generate the second required action related to the user story 
+"add assignments to each course and specify their assignment names, grades, and weights"
+ by clicking the "Add Assignment" button in the bottom button panel, selecting the
+ course you want to add the assignment to, then inputting the respective 
+ assignment information.
+- You can also generate the action related to the user story 
+"see the overall course grade for an individual course, as a percentage" by
+looking at the rightmost column of a course in the "Your Courses" panel.
+- You can also generate the action related to the user story 
+"calculate my overall grade, as a percentage and GPA, across all courses" by
+viewing the "My Statistics" panel at the bottom of the window.
+- You can locate my visual component by looking under the application title
+ "Course Grade Calculator".
+- You can save the state of my application at any point by clicking the "Save Data" button
+ in the bottom button panel.
+- You can reload the state of my application upon start up or at any point
+by clicking the "Load Data" button in the bottom button panel.

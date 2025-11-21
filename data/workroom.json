@@ -2,43 +2,26 @@
     {
         "assignments": [
             {
-                "grade": 100,
-                "name": "final",
-                "weight": 0.5
+                "grade": 85,
+                "name": "mt",
+                "weight": 0.2
             },
             {
-                "grade": 90,
-                "name": "midterm",
-                "weight": 0.5
-            }
-        ],
-        "credits": 3,
-        "name": "dsci 100"
-    },
-    {
-        "assignments": [
-            {
-                "grade": 100,
+                "grade": 75,
                 "name": "final",
-                "weight": 0.7
-            },
-            {
-                "grade": 80,
-                "name": "midterm",
                 "weight": 0.3
-            },
-            {
-                "grade": 90,
-                "name": "asdf",
-                "weight": 1
             }
         ],
         "credits": 3,
-        "name": "stat 200"
+        "name": "ISCI 361"
     },
     {
-        "assignments": [],
-        "credits": 3,
+        "assignments": [{
+            "grade": 90,
+            "name": "final",
+            "weight": 0.4
+        }],
+        "credits": 4,
         "name": "CPSC 210"
     }
 ]}
