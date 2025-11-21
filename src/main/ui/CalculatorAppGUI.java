@@ -14,8 +14,8 @@ import java.util.ArrayList;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 @ExcludeFromJacocoGeneratedReport
-// CalculatorAppGUI represents a graphical user interface for 
-// calculator application. 
+// CalculatorAppGUI represents a graphical user interface for
+// calculator application.
 public class CalculatorAppGUI extends JFrame implements ActionListener {
     private CourseList courseList;
     private JsonWriter jsonWriter;
@@ -39,7 +39,13 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
         initializeGraphics();
-        loadOnStart();
+
+        SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                loadOnStart();
+            }
+        });
     }
 
     // MODIFIES: this
@@ -67,10 +73,10 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
 
         JPanel titlePanel = new JPanel();
         titlePanel.setLayout(new BoxLayout(titlePanel, BoxLayout.Y_AXIS));
-        JLabel titleLabel = new JLabel("Cowculator");
+        JLabel titleLabel = new JLabel("Course Grade Calculator");
         titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 24));
         titleLabel.setAlignmentX(CENTER_ALIGNMENT);
-        ImageIcon icon = new ImageIcon("data/Adobe Express - file.png");
+        ImageIcon icon = new ImageIcon("data/frog2.png");
         Image originalImage = icon.getImage();
         Image scaledImage = originalImage.getScaledInstance(70, 70, Image.SCALE_SMOOTH);
         ImageIcon scaledIcon = new ImageIcon(scaledImage);
@@ -211,6 +217,9 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
                 null,
                 courseNames,
                 courseNames[0]);
+        if (selectedCourseName == null) {
+            return;
+        }
 
         Course selectedCourse = null;
         for (Course c : courseList.getCourses()) {
