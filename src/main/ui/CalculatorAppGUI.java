@@ -11,6 +11,9 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
+@ExcludeFromJacocoGeneratedReport
 // CalculatorAppGUI represents a graphical user interface for 
 // calculator application. 
 public class CalculatorAppGUI extends JFrame implements ActionListener {
@@ -55,6 +58,7 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         setVisible(true);
     }
 
+    @SuppressWarnings("methodlength")
     // MODIFIES: this
     // EFFECTS: creates the main panel with course list and corresponding info
     private void createMainPanel() {
@@ -63,10 +67,10 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
 
         JPanel titlePanel = new JPanel();
         titlePanel.setLayout(new BoxLayout(titlePanel, BoxLayout.Y_AXIS));
-        JLabel titleLabel = new JLabel("Course Grade Calculator");
+        JLabel titleLabel = new JLabel("Cowculator");
         titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 24));
         titleLabel.setAlignmentX(CENTER_ALIGNMENT);
-        ImageIcon icon = new ImageIcon("data/frog2.png");
+        ImageIcon icon = new ImageIcon("data/Adobe Express - file.png");
         Image originalImage = icon.getImage();
         Image scaledImage = originalImage.getScaledInstance(70, 70, Image.SCALE_SMOOTH);
         ImageIcon scaledIcon = new ImageIcon(scaledImage);
@@ -153,6 +157,7 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         }
     }
 
+    @SuppressWarnings("methodlength")
     // MODIFIES: this
     // EFFECTS: prompts user to add a new course to the course list
     private void addCourse() {
@@ -186,6 +191,7 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         }
     }
 
+    @SuppressWarnings("methodlength")
     // MODIFIES: this
     // EFFECTS: prompts user to add a new assignment to a course
     private void addAssignment() {
