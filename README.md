@@ -56,7 +56,7 @@ added to the course list by opening the application and viewing the large
 list panel in the main window, titled "Your Courses". Each entry shows
 the course name and numbers of credits.
 - You can generate the first required action related to the user story 
-add courses to my list of courses and specify their course names and number of credits"
+"add courses to my list of courses and specify their course names and number of credits"
  by clicking the "Add Course" button in the bottom button panel, and 
  inputting the respective course information.
 - You can generate the second required action related to the user story 
