@@ -78,11 +78,11 @@ viewing the "My Statistics" panel at the bottom of the window.
 by clicking the "Load Data" button in the bottom button panel.
 
 ## Phase 4: Task 2
-Wed Nov 26 23:15:24 PST 2025 
-Course added: CPSC 210 (4 credits) 
-Wed Nov 26 23:15:35 PST 2025 
-Assignment added: Midterm to course CPSC 210 
-Wed Nov 26 23:15:41 PST 2025 
-Course added: COGS 200 (3 credits) 
-Wed Nov 26 23:15:53 PST 2025 
+Wed Nov 26 23:15:24 PST 2025  
+Course added: CPSC 210 (4 credits)  
+Wed Nov 26 23:15:35 PST 2025  
+Assignment added: Midterm to course CPSC 210  
+Wed Nov 26 23:15:41 PST 2025  
+Course added: COGS 200 (3 credits)  
+Wed Nov 26 23:15:53 PST 2025  
 Assignment added: Project to course COGS 200
