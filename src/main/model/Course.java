@@ -15,7 +15,7 @@ public class Course implements Writable {
     private int credits;
 
     // REQUIRES: credits > 0
-    // EFFECTS: constructs a course with given name, list of 
+    // EFFECTS: constructs a course with given name, list of
     // assignments, and credits
     public Course(String name, List<Assignment> assignments, int credits) {
         this.courseName = name;
@@ -24,14 +24,14 @@ public class Course implements Writable {
     }
 
     // REQUIRES: sum of all assignment weights <= 1
-    //           the assignment is not already in the list of assignments
+    // the assignment is not already in the list of assignments
     // MODIFIES: this
     // EFFECTS: adds given assignment to a course's list of assignments
     // and logs the event
     public void addAssignment(Assignment a) {
         assignments.add(a);
-        EventLog.getInstance().logEvent(new Event("Assignment added: " +
-        a.getName() + " to course " + courseName));
+        EventLog.getInstance().logEvent(new Event("Assignment added: "
+                + a.getName() + " to course " + courseName));
     }
 
     // MODIFIES: this
@@ -39,8 +39,8 @@ public class Course implements Writable {
     // and logs the event
     public void removeAssignment(Assignment a) {
         assignments.remove(a);
-        EventLog.getInstance().logEvent(new Event("Assignment removed: " +
-        a.getName() + " from course " + courseName));
+        EventLog.getInstance().logEvent(new Event("Assignment removed: "
+                + a.getName() + " from course " + courseName));
     }
 
     // EFFECTS: returns a percentage which is weighted by the course's
