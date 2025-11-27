@@ -26,16 +26,22 @@ public class CourseList implements Writable {
     // REQUIRES: the course is not already in the list of courses
     // MODIFIES: this
     // EFFECTS: adds given course to a list of courses
+    // and logs the event
     public void addCourse(Course c) {
         courses.add(c);
         totalCredits += c.getCredits();
+        EventLog.getInstance().logEvent(new Event("Course added: " +
+        c.getName() + " (" + c.getCredits() + " credits)"));
     }
 
     // MODIFIES: this
     // EFFECTS: removes given course from a list of courses
+    // and logs the event
     public void removeCourse(Course c) {
         courses.remove(c);
         totalCredits -= c.getCredits();
+        EventLog.getInstance().logEvent(new Event("Course removed: " +
+        c.getName()));
     }
 
     // EFFECTS: returns a percentage which is weighted by credits and each course's

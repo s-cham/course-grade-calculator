@@ -39,6 +39,12 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
         initializeGraphics();
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                printEventLog();
+            }
+        });
 
         SwingUtilities.invokeLater(new Runnable() {
             @Override
@@ -62,6 +68,12 @@ public class CalculatorAppGUI extends JFrame implements ActionListener {
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setVisible(true);
+    }
+
+    private void printEventLog() {
+        for (model.Event ev : EventLog.getInstance()) {
+            System.out.println(ev.toString());
+        }
     }
 
     @SuppressWarnings("methodlength")

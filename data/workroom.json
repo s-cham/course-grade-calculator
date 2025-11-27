@@ -1,27 +1,20 @@
 {"courses": [
     {
-        "assignments": [
-            {
-                "grade": 85,
-                "name": "mt",
-                "weight": 0.2
-            },
-            {
-                "grade": 75,
-                "name": "final",
-                "weight": 0.3
-            }
-        ],
-        "credits": 3,
-        "name": "ISCI 361"
-    },
-    {
         "assignments": [{
             "grade": 90,
-            "name": "final",
-            "weight": 0.4
+            "name": "Midterm",
+            "weight": 0.09
         }],
         "credits": 4,
         "name": "CPSC 210"
+    },
+    {
+        "assignments": [{
+            "grade": 85,
+            "name": "Project",
+            "weight": 0.3
+        }],
+        "credits": 3,
+        "name": "COGS 200"
     }
 ]}
