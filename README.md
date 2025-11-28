@@ -86,3 +86,13 @@ Wed Nov 26 23:15:41 PST 2025
 Course added: COGS 200 (3 credits)  
 Wed Nov 26 23:15:53 PST 2025  
 Assignment added: Project to course COGS 200
+
+## Phase 4: Task 3
+If I had more time to work on my project, I would refactor the design so that code duplication
+between the CalculatorApp and CalculatorAppGUI classes is reduced. Currently, both classes
+contain a few duplicate methods, such as saveCourseList and loadCourseList. 
+
+To refactor, I would create an abstract class (eg. CalculatorAppBase) that both the 
+current UI classes would extend to. Then, CalculatorAppBase would contain the shared methods.
+This would improve the design by allowing code updates to be made easier, because keeping
+shared logic in one place reduces the chance of errors when modifying features.
